@@ -51,3 +51,13 @@ services:
         value: "true"
       - key: EXECUTIONS_DATA_MAX_AGE
         value: "168"
+      - key: NODE_OPTIONS
+        value: "--max-old-space-size=352 --max-semi-space-size=8"
+      - key: NODES_INCLUDE
+        value: "[\"n8n-nodes-base.manualTrigger\",\"n8n-nodes-base.scheduleTrigger\",\"n8n-nodes-base.webhook\",\"n8n-nodes-base.respondToWebhook\",\"n8n-nodes-base.httpRequest\",\"n8n-nodes-base.set\",\"n8n-nodes-base.if\",\"n8n-nodes-base.switch\",\"n8n-nodes-base.merge\",\"n8n-nodes-base.splitInBatches\",\"n8n-nodes-base.splitOut\",\"n8n-nodes-base.aggregate\",\"n8n-nodes-base.filter\",\"n8n-nodes-base.limit\",\"n8n-nodes-base.wait\",\"n8n-nodes-base.stopAndError\",\"n8n-nodes-base.errorTrigger\",\"n8n-nodes-base.executeWorkflow\",\"n8n-nodes-base.executeWorkflowTrigger\",\"n8n-nodes-base.gmail\",\"n8n-nodes-base.gmailTrigger\",\"n8n-nodes-base.googleDrive\",\"n8n-nodes-base.googleDriveTrigger\",\"n8n-nodes-base.googleSheets\",\"n8n-nodes-base.googleCalendar\",\"n8n-nodes-base.github\",\"n8n-nodes-base.githubTrigger\",\"n8n-nodes-base.telegram\",\"n8n-nodes-base.telegramTrigger\",\"n8n-nodes-base.facebookGraphApi\",\"n8n-nodes-base.youTube\",\"n8n-nodes-base.linkedIn\",\"n8n-nodes-base.whatsApp\",\"n8n-nodes-base.whatsAppTrigger\",\"n8n-nodes-base.rssFeedRead\",\"n8n-nodes-base.rssFeedReadTrigger\",\"n8n-nodes-base.noOp\"]"
+      - key: N8N_CONCURRENCY_PRODUCTION_LIMIT
+        value: "1"
+      - key: N8N_RUNNERS_MAX_CONCURRENCY
+        value: "1"
+      - key: N8N_RUNNERS_MAX_OLD_SPACE_SIZE
+        value: "64"
