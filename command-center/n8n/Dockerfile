@@ -1,0 +1,5 @@
+FROM docker.n8n.io/n8nio/n8n:3.4.1
+USER root
+RUN mkdir -p /opt/gr-bootstrap && npm install --prefix /opt/gr-bootstrap --omit=dev --ignore-scripts --no-audit --no-fund bcryptjs@3.0.2 && printf '%s\n' 'const bcrypt = require("bcryptjs");' 'const p = process.env.GR_OWNER_PASSWORD;' 'if (!p || p.length < 16 || Buffer.byteLength(p, "utf8") > 72) process.exit(1);' 'process.stdout.write(bcrypt.hashSync(p, 12));' > /opt/gr-bootstrap/hash.cjs && printf '%s\n' '#!/bin/sh' 'set -eu' ': "${GR_OWNER_PASSWORD:?Missing GR_OWNER_PASSWORD}"' ': "${N8N_ENCRYPTION_KEY:?Missing N8N_ENCRYPTION_KEY}"' ': "${N8N_INSTANCE_OWNER_EMAIL:?Missing owner email}"' ': "${RENDER_EXTERNAL_HOSTNAME:?Missing Render hostname}"' 'export N8N_INSTANCE_OWNER_PASSWORD_HASH="$(node /opt/gr-bootstrap/hash.cjs)"' 'unset GR_OWNER_PASSWORD' 'export N8N_HOST="$RENDER_EXTERNAL_HOSTNAME"' 'export N8N_EDITOR_BASE_URL="https://$RENDER_EXTERNAL_HOSTNAME/"' 'export WEBHOOK_URL="https://$RENDER_EXTERNAL_HOSTNAME/"' 'exec n8n start' > /usr/local/bin/gr-start && chmod 0755 /usr/local/bin/gr-start
+USER node
+ENTRYPOINT ["tini","--","/usr/local/bin/gr-start"]
