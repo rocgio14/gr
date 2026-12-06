@@ -1,0 +1,53 @@
+services:
+  - type: web
+    name: gr-n8n-automation
+    runtime: docker
+    plan: starter
+    region: frankfurt
+    branch: main
+    rootDir: command-center/n8n
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    autoDeployTrigger: off
+    healthCheckPath: /healthz
+    disk:
+      name: n8n-data
+      mountPath: /home/node/.n8n
+      sizeGB: 1
+    envVars:
+      - key: PORT
+        value: "5678"
+      - key: N8N_PORT
+        value: "5678"
+      - key: N8N_PROTOCOL
+        value: https
+      - key: N8N_PROXY_HOPS
+        value: "1"
+      - key: GENERIC_TIMEZONE
+        value: Europe/Luxembourg
+      - key: TZ
+        value: Europe/Luxembourg
+      - key: N8N_ENCRYPTION_KEY
+        generateValue: true
+      - key: GR_OWNER_PASSWORD
+        generateValue: true
+      - key: N8N_INSTANCE_OWNER_MANAGED_BY_ENV
+        value: "true"
+      - key: N8N_INSTANCE_OWNER_EMAIL
+        sync: false
+      - key: N8N_INSTANCE_OWNER_FIRST_NAME
+        value: GR
+      - key: N8N_INSTANCE_OWNER_LAST_NAME
+        value: Admin
+      - key: N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS
+        value: "true"
+      - key: N8N_BLOCK_ENV_ACCESS_IN_NODE
+        value: "true"
+      - key: N8N_DIAGNOSTICS_ENABLED
+        value: "false"
+      - key: N8N_COMMUNITY_PACKAGES_ENABLED
+        value: "false"
+      - key: EXECUTIONS_DATA_PRUNE
+        value: "true"
+      - key: EXECUTIONS_DATA_MAX_AGE
+        value: "168"
